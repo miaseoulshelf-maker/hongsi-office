@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>홍시 비서실 · 주연 님</title>
+
+  <!-- iOS Web App (Add to Home Screen) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="홍시 비서실" />
+  <meta name="theme-color" content="#FAF6F0" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --card: #FFFFFF;
+      --text: #1E1B18;
+      --muted: #78716A;
+      --border: #EFE8DD;
+      --accent: #6BB6F5;
+      --accent-soft: #EBF5FE;
+      --highlight: #FDE7A9;
+      --coral: #E46A7C;
+      --green: #2E8B57;
+      --badge-bg: #FBF1DF;
+      --badge-text: #9E6E24;
+      --shadow: 0 4px 18px rgba(45, 36, 26, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top, 16px) + 16px) 20px calc(env(safe-area-inset-bottom, 24px) + 40px);
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--border);
+      background: #FFF8EB;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title span {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .date-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #4A443E;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Hero Greeting */
+    .hero-title {
+      font-size: 29px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px 0;
+    }
+
+    .hero-highlight {
+      display: inline;
+      background: linear-gradient(transparent 58%, var(--highlight) 58%);
+      padding: 0 2px;
+    }
+
+    .hero-sub {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 16px 0;
+      word-break: keep-all;
+    }
+
+    /* Quick Pills */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #3A3530;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.025);
+    }
+
+    .pill strong {
+      color: #C75D71;
+      font-weight: 700;
+    }
+
+    .pill.blue strong {
+      color: #2B7BC4;
+    }
+
+    /* Illustration Card */
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      background: #EFE4D4;
+    }
+
+    .hero-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 0.92;
+      object-fit: cover;
+    }
+
+    .speech-bubble {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 13px 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 34px;
+      width: 16px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    .speech-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #488AC7;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .speech-text {
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--text);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .speech-text strong {
+      color: #2B7BC4;
+      font-weight: 700;
+    }
+
+    /* Stat Cards */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 5px;
+    }
+
+    .stat-num.coral { color: var(--coral); }
+    .stat-num.dark { color: var(--text); }
+    .stat-num.green { color: var(--green); }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 0 0 12px 2px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-count {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--coral);
+    }
+
+    .section-date {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .group-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 18px 0 9px 4px;
+    }
+
+    /* Task Cards */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .item-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, opacity 0.18s ease;
+    }
+
+    .item-card.clickable {
+      cursor: pointer;
+    }
+
+    .item-card.clickable:active {
+      transform: scale(0.985);
+    }
+
+    .item-card.done {
+      opacity: 0.56;
+    }
+
+    .item-card.done .item-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .item-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #FBF7F1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 3px;
+      word-break: keep-all;
+    }
+
+    .item-sub {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #D5CEC4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+
+    .item-card.done .check-circle {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .check-circle svg {
+      width: 13px;
+      height: 13px;
+      stroke: #fff;
+      stroke-width: 2.8;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.15s ease;
+    }
+
+    .item-card.done .check-circle svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .date-badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .date-badge.blue {
+      background: var(--accent-soft);
+      color: #2B7BC4;
+    }
+
+    .date-badge.green {
+      background: #E9F6EE;
+      color: var(--green);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #A29B93;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand">
+        <img src="assets/icon.png" alt="홍시" />
+        <div class="brand-title">홍시 비서실 <span>· 주연 님</span></div>
+      </div>
+      <div class="date-pill" id="todayPill">12월 2일 수요일</div>
+    </div>
+
+    <!-- Hero -->
+    <h1 class="hero-title">
+      주연 님,<br />
+      <span class="hero-highlight">오늘도 제가 챙겨둘게요</span>
+    </h1>
+    <p class="hero-sub">
+      웨딩홀 투어부터 블로그 댓글·서로이웃, 당근 거래, 체험단까지 — 제가 챙기는 것들을 한곳에 모았어요.
+    </p>
+
+    <!-- Quick Pills -->
+    <div class="pills">
+      <div class="pill">💍 <strong>D-3</strong> 샤넬 반지 예약</div>
+      <div class="pill">🏛️ <strong>D-10</strong> 엘타워 상담</div>
+      <div class="pill blue">📦 <strong>오늘</strong> 당근 수거</div>
+      <div class="pill blue">💬 이웃 <strong>253명</strong></div>
+    </div>
+
+    <!-- Hero Card -->
+    <div class="hero-card">
+      <img src="assets/hero.png" alt="열심히 일하는 홍시" />
+      <div class="speech-bubble">
+        <div class="speech-name">홍시 🩵</div>
+        <p class="speech-text" id="speechSummary">
+          네! 오늘 챙길 건 <strong>5가지</strong>예요.<br />
+          블로그 댓글·서로이웃은 제가 챙기고, 당근 수거랑 저녁 약속만 확인해 주세요 ☕
+        </p>
+      </div>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num coral" id="statToday">5</div>
+        <div class="stat-label">오늘 챙길 것</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num dark" id="statOngoing">12</div>
+        <div class="stat-label">진행 중</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num green" id="statDone">0</div>
+        <div class="stat-label">완료 체크</div>
+      </div>
+    </div>
+
+    <!-- Today's Checklist -->
+    <div class="section-head">
+      <div class="section-title">
+        오늘 챙길 것 <span class="section-count" id="todayCountLabel">5</span>
+      </div>
+      <div class="section-date" id="todayShortDate">12/2 수요일</div>
+    </div>
+
+    <div class="list" id="todayList">
+      <div class="item-card clickable" data-id="today-daangn-vest">
+        <div class="item-icon">📦</div>
+        <div class="item-body">
+          <div class="item-title">당근 A&amp;G 퍼 베스트 문 앞 배출</div>
+          <div class="item-sub">아름다운세상 · 오늘 수거 · 박스에 '당근 991도' 표기</div>
+        </div>
+        <div class="check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      </div>
+
+      <div class="item-card clickable" data-id="today-fki-call">
+        <div class="item-icon">📞</div>
+        <div class="item-body">
+          <div class="item-title">FKI플라자 웨딩 예약 전화</div>
+          <div class="item-sub">09:00 · 02-2055-4780 / 02-2055-4781</div>
+        </div>
+        <div class="check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      </div>
+
+      <div class="item-card clickable" data-id="today-blog-neighbor">
+        <div class="item-icon">🤝</div>
+        <div class="item-body">
+          <div class="item-title">블로그 서로이웃 30명 · 타블로그 15곳</div>
+          <div class="item-sub">13:30 / 15:30 / 17:30 · 홍시 자동 진행</div>
+        </div>
+        <div class="check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      </div>
+
+      <div class="item-card clickable" data-id="today-blog-comment">
+        <div class="item-icon">💬</div>
+        <div class="item-body">
+          <div class="item-title">블로그 저녁 댓글 점검 · 밤 3줄 보고</div>
+          <div class="item-sub">19:00 / 22:30 · 홍시 자동 진행</div>
+        </div>
+        <div class="check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      </div>
+
+      <div class="item-card clickable" data-id="today-suji-dinner">
+        <div class="item-icon">🍽️</div>
+        <div class="item-body">
+          <div class="item-title">수지 님이랑 저녁 약속</div>
+          <div class="item-sub">오늘 저녁</div>
+        </div>
+        <div class="check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      </div>
+    </div>
+
+    <!-- Ongoing -->
+    <div class="section-head">
+      <div class="section-title">
+        진행 중 <span class="section-count" style="color: var(--text);" id="ongoingCountLabel">12</span>
+      </div>
+    </div>
+
+    <div class="group-label">결혼 준비 · 홀투어 &amp; 웨딩링</div>
+    <div class="list">
+      <div class="item-card">
+        <div class="item-icon">💍</div>
+        <div class="item-body">
+          <div class="item-title">샤넬 반지 방문예약</div>
+          <div class="item-sub">갤러리아 EAST · 오전 10:30</div>
+        </div>
+        <div class="date-badge">12/5</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-icon">🌿</div>
+        <div class="item-body">
+          <div class="item-title">에스가든웨딩 강남 방문상담</div>
+          <div class="item-sub">강남 · 오전 10:30</div>
+        </div>
+        <div class="date-badge">12/12</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-icon">🏛️</div>
+        <div class="item-body">
+          <div class="item-title">엘타워 웨딩 방문상담</div>
+          <div class="item-sub">양재 · 12:00 · 신청곡/외부연주 조건 확인</div>
+        </div>
+        <div class="date-badge">12/12</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-icon">👑</div>
+        <div class="item-body">
+          <div class="item-title">로얄파크컨벤션 방문상담</div>
+          <div class="item-sub">오전 11:00</div>
+        </div>
+        <div class="date-badge">12/13</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-icon">🎻</div>
+        <div class="item-body">
+          <div class="item-title">본식 입장곡 · 브리저튼 OST</div>
+          <div class="item-sub">Wildest Dreams (Duomo) · 360 (Peter Gregson)</div>
+        </div>
+        <div class="date-badge blue">검토 중</div>
+      </div>
+    </div>
+
+    <div class="group-label">네이버 웨딩블로그 · mia_oh12</div>
+    <div class="list">
+      <div class="item-card">
+        <div class="item-icon">💬</div>
+        <div class="item-body">
+          <div class="item-title">하루 4회 댓글 점검 · 비밀견적 답글</div>
+          <div class="item-sub">08:30·12:30·19:00·22:30 · 누적 이웃 253명</div>
+        </div>
+        <div class="date-badge green">자동</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-icon">🤝</div>
+        <div class="item-body">
+          <div class="item-title">서로이웃 하루 30명 · 타블로그 15곳</div>
+          <div class="item-sub">13:30·15:30·17:30 · 미수락 8일 경과 정리</div>
+        </div>
+        <div class="date-badge green">자동</div>
+      </div>
+    </div>
+
+    <div class="group-label">당근 거래 · 도아맘</div>
+    <div class="list">
+      <div class="item-card">
+        <div class="item-icon">🖤</div>
+        <div class="item-body">
+          <div class="item-title">A&amp;G 블랙 퍼 베스트 (20,000원)</div>
+          <div class="item-sub">아름다운세상 · 오늘 택배 수거 ('당근 991도')</div>
+        </div>
+        <div class="date-badge">12/2</div>
+      </div>
+    </div>
+
+    <div class="group-label">체험단 · 현동 님 측 선정 12곳</div>
+    <div class="list">
+      <div class="item-card">
+        <div class="item-icon">🍜</div>
+        <div class="item-body">
+          <div class="item-title">선덕칼국수 (역삼) · 가장 빠른 마감</div>
+          <div class="item-sub">감자전+식사 2개 · 토요일 휴무</div>
+        </div>
+        <div class="date-badge">~12/7</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-icon">🍢</div>
+        <div class="item-body">
+          <div class="item-title">움프 · 청도양꼬치 (방문 필수)</div>
+          <div class="item-sub">방문 날짜 정하기 · 움프 ~12/12 · 청도 ~12/13</div>
+        </div>
+        <div class="date-badge blue">예약 대기</div>
+      </div>
+    </div>
+
+    <div class="group-label">다가오는 일정</div>
+    <div class="list">
+      <div class="item-card">
+        <div class="item-icon">🥂</div>
+        <div class="item-body">
+          <div class="item-title">현동 부모님 뵙기</div>
+          <div class="item-sub">금요일 오후 6:30</div>
+        </div>
+        <div class="date-badge">12/4</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-icon">💐</div>
+        <div class="item-body">
+          <div class="item-title">지인 결혼식</div>
+          <div class="item-sub">일요일</div>
+        </div>
+        <div class="date-badge">12/6</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      홍시 비서실 · 오주연 님 전용<br />
+      체크 내역은 이 기기에 자동 저장돼요
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'hongsi_office_done_2026_12_02';
+    const items = Array.from(document.querySelectorAll('#todayList .item-card'));
+    const statToday = document.getElementById('statToday');
+    const statDone = document.getElementById('statDone');
+    const todayCountLabel = document.getElementById('todayCountLabel');
+    const speechSummary = document.getElementById('speechSummary');
+
+    let doneIds = [];
+    try {
+      doneIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    } catch (e) {
+      doneIds = [];
+    }
+
+    function render() {
+      let doneCount = 0;
+      items.forEach((el) => {
+        const id = el.dataset.id;
+        if (doneIds.includes(id)) {
+          el.classList.add('done');
+          doneCount++;
+        } else {
+          el.classList.remove('done');
+        }
+      });
+
+      const remaining = items.length - doneCount;
+      statToday.textContent = remaining;
+      todayCountLabel.textContent = remaining;
+      statDone.textContent = doneCount;
+
+      if (remaining === 0) {
+        speechSummary.innerHTML = '오늘 챙길 건 <strong>모두 완료</strong>됐어요! 수고 많으셨어요 🎉';
+      } else {
+        speechSummary.innerHTML =
+          `네! 오늘 챙길 건 <strong>${remaining}가지</strong> 남았어요.<br />` +
+          `블로그 댓글·서로이웃은 제가 챙기고, 당근 수거랑 저녁 약속만 확인해 주세요 ☕`;
+      }
+    }
+
+    items.forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.id;
+        if (doneIds.includes(id)) {
+          doneIds = doneIds.filter((x) => x !== id);
+        } else {
+          doneIds.push(id);
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(doneIds));
+        } catch (e) {}
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

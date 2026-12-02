@@ -1,0 +1,17 @@
+{
+  "name": "홍시 비서실",
+  "short_name": "홍시 비서실",
+  "description": "주연 님을 위한 홍시 비서실 데일리 대시보드",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#FAF6F0",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
